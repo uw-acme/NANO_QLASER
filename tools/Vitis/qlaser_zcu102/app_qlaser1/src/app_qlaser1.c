@@ -1252,10 +1252,11 @@ static void lmk_apply_clkin_source_overrides(void)
 // writes in fmc216_clks_init() are skipped when s_lmk_mode == LMK_MODE_DISTRIBUTION.
 //---------------------------------------------------------
 /* Device-clock pairs that run straight through (DCLKoutX_MUX = 2, Bypass).
- * DCLKout10 is deliberately absent: it feeds the FPGA GT reference clock and
- * uses the divider path instead — see LMK_DIST_DCLK10_DIV below. */
-static const int s_lmk_dclk_mux_addrs[6] = {
-    ADR_REG_LMK_DCLK0_ADLY, ADR_REG_LMK_DCLK2_ADLY, ADR_REG_LMK_DCLK4_ADLY,
+ * DCLKout2 and DCLKout10 are deliberately absent: they feed the FPGA (core clock on
+ * FMC CLK0_M2C, GT reference clock on GBTCLK1) at 100 MHz and use the divider path
+ * instead — see LMK_DIST_DCLK10_DIV below. */
+static const int s_lmk_dclk_mux_addrs[5] = {
+    ADR_REG_LMK_DCLK0_ADLY, ADR_REG_LMK_DCLK4_ADLY,
     ADR_REG_LMK_DCLK6_ADLY, ADR_REG_LMK_DCLK8_ADLY, ADR_REG_LMK_DCLK12_ADLY,
 };
 
@@ -1324,6 +1325,20 @@ static void lmk_apply_distribution_overrides_fin_100m(void)
         (void)iic_write_clk_reg(ADR_REG_LMK_DCLK10_ADLY,  v12b);
         xil_printf("  DCLKout10 (FPGA GT refclk) = Fin / %d  [0x128=%02X 0x12B=%02X]\r\n",
                    LMK_DIST_DCLK10_DIV, v128, v12b);
+    }
+
+    /* --- DCLKout2 = Fin / LMK_DIST_DCLK10_DIV -> FMC CLK0_M2C (FPGA JESD core clock) ---
+     * Same divider setup as DCLKout10 so the FPGA core clock is 100 MHz and comes from
+     * the same Fin as the GT refclk and SYSREF.  0x108[4:0] = DCLKout2_DIV,
+     * 0x10B[1:0] = DCLKout2_MUX = 0 (divider only).  Output format is LVDS from the
+     * regmap (0x10F CLKout2_FMT = 001). */
+    {
+        int v108 = (iic_read_clk_reg(ADR_REG_LMK_CLK2_3_ODL) & 0x60) | (LMK_DIST_DCLK10_DIV & 0x1F);
+        int v10b =  iic_read_clk_reg(ADR_REG_LMK_DCLK2_ADLY)  & 0xFC;
+        (void)iic_write_clk_reg(ADR_REG_LMK_CLK2_3_ODL, v108);
+        (void)iic_write_clk_reg(ADR_REG_LMK_DCLK2_ADLY,  v10b);
+        xil_printf("  DCLKout2  (FPGA core clk, CLK0_M2C) = Fin / %d  [0x108=%02X 0x10B=%02X]\r\n",
+                   LMK_DIST_DCLK10_DIV, v108, v10b);
     }
 
     /* --- SYSREF_DIV = 32 → SDCLKout3 = 200 MHz / 32 = 6.25 MHz (Table 28, §9.7.3.3) ---
@@ -2469,6 +2484,8 @@ static int dac39j84_reg_data(int nReg)
                           * board outputs for trace matching (UM061 §4.4.1 item 1: bits 7,6,5,4 = 1010) */
     case ADR_CONFIG_2:
         return 0x2082;   /* 4-wire SPI readback */
+    case ADR_CONFIG_36:
+        return 0x0020;   /* cdrvser_sysref_mode=010: sync clock dividers on the next SYSREF only (SLASE48A §8.3 step 9) */
     case ADR_CONFIG_37:
         return 0x0000;   /* clkjesd_div=000 (bits 15:13): full DACCLK to JESD clock (200 MHz) */
     case ADR_CONFIG_59:
@@ -2479,7 +2496,8 @@ static int dac39j84_reg_data(int nReg)
     case ADR_CONFIG_61:
         return 0x0080;   /* rw_cfgrx0 upper: ENOC=1 (bit7) */
     case ADR_CONFIG_62:
-        return 0x0028;   /* RATE=half (bits 6:5=01) -> PLL out = 0.5 x line rate = 2.0 GHz (Table 3);
+        return 0x0128;   /* TERM=001 (bits 10:8, AC-coupled; 000 is Reserved per SLASE48A Table 1),
+                          * RATE=half (bits 6:5=01) -> PLL out = 0.5 x line rate = 2.0 GHz (Table 3);
                           * BUSWIDTH=20b JESD (bits 4:2=010) */
     case ADR_CONFIG_75:
         return 0x0F03;   /* f_m1=3 (F=4 octets/frame), rbd_m1=15 (=k_m1) */
@@ -2537,7 +2555,10 @@ void fmc216_dac_init(int nFMC, int nDAC)
      * alarm bits (write-1-to-clear), wait, then re-read.  With L=2, our 2 lanes live in
      * block0, so a real problem shows as alarm_rw0_pll still set. */
     usleep(2000);   /* SerDes PLL acquisition time (datasheet ~us; generous) */
-    (void)iic_write_dac_reg(nDAC, ADR_CONFIG_108, 0x000C);  /* W1C: clear alarm_rw0_pll|alarm_rw1_pll */
+    /* config108 is "write to clear"; it is not clear from SLASE48A whether a 1 or a 0 clears.
+     * Write 1s to the two PLL alarm bits, then 0 to the register, so either convention clears them. */
+    (void)iic_write_dac_reg(nDAC, ADR_CONFIG_108, 0x000C);
+    (void)iic_write_dac_reg(nDAC, ADR_CONFIG_108, 0x0000);
     usleep(1000);
     nAlarm = iic_read_reg_dac(nDAC, ADR_CONFIG_108) & 0xFFFF;
     if (nAlarm & 0x0008)   /* bit3 alarm_rw0_pll => our lanes 0-1 SerDes PLL not locked */
