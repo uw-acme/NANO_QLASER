@@ -287,7 +287,7 @@
 #define DEF_LMK_SDCLK01_PD          0x70    // 0111 {0} 00 0 — CLKout0_1 pair on (DAC0 DACCLK), SDCLKout1 on (DAC0 SYSREF)
 // SNAS605 §9.3.1 footnote: "SDCLKoutY_PD = 0 as required per SYSREF output."
 //   Enable CLKout2_3 pair (bit3 = 0) and the SDCLKout3 output buffer (bit0 = 0) so SYSREF can leave the chip.
-//   DCLKout2 remains powered-down via CLKout2_FMT = 000 in 0x10F.
+//   DCLKout2 -> FMC CLK0_M2C is enabled (CLKout2_FMT = 001 LVDS in 0x10F) as a 100 MHz FPGA core-clock candidate.
 #define DEF_LMK_SDCLK23_PD          0x70    // 0111 {0} 00 0 — CLKout2_3 pair on, SDCLKout3 enabled for SYSREF
 // *** CHANGED (DAC SYSREF) *** Was 0x71: SDCLKout5/7/9_PD=1 => DAC3/DAC1/DAC2 received no SYSREF.  bit0 -> 0.
 #define DEF_LMK_SDCLK45_PD          0x70    // 0111 {0} 00 0 — CLKout4_5 pair on, SDCLKout5 on (DAC3 SYSREF)
@@ -300,8 +300,10 @@
 //   (SNAS605 Table 25; same LVDS format already used for DCLKout4/6/8 and SDCLKout3).
 #define DEF_LMK_SDCLK01_POLFMT      0x11    // 0 001 0 001 — SDCLKout1 = LVDS (SYSREF), DCLKout0 = LVDS (DACCLK)
 // 0x10F: bit7 SDCLKout3_POL, bits6:4 CLKout3_FMT (SDCLKout3 format), bit3 DCLKout2_POL, bits2:0 CLKout2_FMT (DCLKout2 format).
-//   CLKout3_FMT = 001 → LVDS for SDCLKout3 SYSREF output. CLKout2_FMT = 000 keeps DCLKout2 off.
-#define DEF_LMK_SDCLK23_POLFMT      0x10    // 0 001 0 000 — SDCLKout3 = LVDS, DCLKout2 powered-down
+//   CLKout3_FMT = 001 → LVDS for SDCLKout3 SYSREF output. CLKout2_FMT = 001 → LVDS for DCLKout2.
+//   DCLKout2 drives FMC CLK0_M2C: 100 MHz (Dual-Loop 2400/24; Distribution Fin/2) so the FPGA can clock the
+//   JESD core from the same source as the GT refclk and SYSREF (PG242: core_clk must be source-synchronous).
+#define DEF_LMK_SDCLK23_POLFMT      0x11    // 0 001 0 001 — SDCLKout3 = LVDS, DCLKout2 = LVDS (was 0x10, DCLKout2 off)
 // *** CHANGED (DAC SYSREF) *** Was 0x01: SDCLKoutY_FMT=000 (powerdown).  bits 6:4 -> 001 LVDS.  DCLKoutX stays LVDS.
 #define DEF_LMK_SDCLK45_POLFMT      0x11    // 0 001 0 001 — SDCLKout5 = LVDS, DCLKout4 = LVDS
 #define DEF_LMK_SDCLK67_POLFMT      0x11    // 0 001 0 001 — SDCLKout7 = LVDS, DCLKout6 = LVDS
@@ -629,7 +631,7 @@ int arr_reg_default_clk [NUM_REGS_LMK04828] = {
  DEF_LMK_SDCLK3                 ,   // 0x10C: SDCLKout3_MUX = 1 (SYSREF) → SYSREF on FMC216 CLK1_M2C
  DEF_LMK_SDCLK_ADLY             ,   // 0x10D
  DEF_LMK_SDCLK23_PD             ,   // 0x10E: 0x70 — CLKout2_3 pair on, SDCLKout3 buffer enabled
- DEF_LMK_SDCLK23_POLFMT         ,   // 0x10F: 0x10 — SDCLKout3 = LVDS, DCLKout2 powered down
+ DEF_LMK_SDCLK23_POLFMT         ,   // 0x10F: 0x11 — SDCLKout3 = LVDS, DCLKout2 = LVDS (FMC CLK0_M2C)
  DEF_LMK_CLK4_5_ODL             ,   // 0x110: DCLKout4_DIV=24
  DEF_LMK_DCLK_DDLY              ,   // 0x111
  DEF_LMK_DCLK_ADLY              ,   // 0         //  
