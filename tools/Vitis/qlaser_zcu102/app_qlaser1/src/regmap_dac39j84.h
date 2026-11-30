@@ -196,7 +196,7 @@
 #define DEF_CONFIG_33   0x0000  //   reserved
 #define DEF_CONFIG_34   0x1B1B  //   patha_in_sel(1:0) pathb_in_sel(1:0) pathc_in_sel(1:0) pathd_in_sel(1:0) patha_out_sel(1:0) pathb_out_sel(1:0) pathc_out_sel(1:0) pathd_out_sel(1:0)
 #define DEF_CONFIG_35   0xFFFF  //   sleep_cntl(15:0)
-#define DEF_CONFIG_36   0x0000  //   reserved cdrvser_sysref_mode(2:0) reserved reserved
+#define DEF_CONFIG_36   0x0020  //   cdrvser_sysref_mode(6:4)=010: sync clock dividers on next SYSREF only (SLASE48A §8.3 step 9; was 0x0000 = don't use SYSREF)
 #define DEF_CONFIG_37   0x0000  //   clkjesd_div=000: JESD clock = DACCLK (200 MHz); was 0x8000 (div16)
 #define DEF_CONFIG_38   0x0000  //   dither_ena(3:0) dither_mixer_ena(3:0) dither_sra_sel3:0) reserved reserved dither _zero
 #define DEF_CONFIG_39   0x0000  //   reserved(15:0)
@@ -222,7 +222,7 @@
 #define DEF_CONFIG_59   0x0000  //   SerDes ref = DACCLK/(serdes_refclk_div+1) = 200 MHz
 #define DEF_CONFIG_60   0x0250  //   SerDes PLL MPY=10x (bits8:1=0x28, Table4), VRANGE=1 (bit9, PLL out<2.17GHz); 200MHz ref x10 = 2.0GHz
 #define DEF_CONFIG_61   0x0080  //   rw_cfgrx0[14:0] upper: ENOC=1 (bit7)
-#define DEF_CONFIG_62   0x0028  //   RATE=half (bits6:5=01) => PLL out = 0.5x 4.0Gbps; BUSWIDTH=20b (bits4:2=010) for JESD204B
+#define DEF_CONFIG_62   0x0128  //   TERM=001 (bits10:8, AC-coupled 0.7V common point; 000 is Reserved), RATE=half (bits6:5=01) => PLL out = 0.5x 4.0Gbps; BUSWIDTH=20b (bits4:2=010) for JESD204B
 #define DEF_CONFIG_63   0x0000  //   reserved(15:8) INVPAIR(7:0)
 #define DEF_CONFIG_64   0x0000  //   reserved(15:0)
 #define DEF_CONFIG_65   0x0000  //   errorcnt_link0(15:0)
