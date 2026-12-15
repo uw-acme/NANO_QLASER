@@ -1,3 +1,6 @@
+#ifndef REGMAP_LMK04828_PLL_H
+#define REGMAP_LMK04828_PLL_H
+
 //--------------------------------------------------------------------------------------------------------------------------------------------
 // Address map and register default values for the LMK04828 PLL chip
 //
@@ -476,6 +479,7 @@
 // Array of all register addresses (125 values)
 //--------------------------------------------------------------------------------------------------------------------------------------------
 #define NUM_REGS_LMK04828 	126
+#ifdef REGMAP_LMK04828_DEFINE_TABLES   // defined in exactly one .c file; everyone else sees extern
 int arr_reg_addr_clk [NUM_REGS_LMK04828] = {
  ADR_REG_LMK_RESET             ,  //  0x000 
  ADR_REG_LMK_PWR_DOWN          ,  //  0x002 
@@ -737,4 +741,9 @@ int arr_reg_default_clk [NUM_REGS_LMK04828] = {
  DEF_LMK_SPI_LOCK1              ,   // 0x00  // 0x1FFE // SPI_LOCK[15:8]
  DEF_LMK_SPI_LOCK2                  // 0x83  // 0x1FFF // SPI_LOCK[7:0]
 };
+#else
+extern int arr_reg_addr_clk [NUM_REGS_LMK04828];
+extern int arr_reg_default_clk [NUM_REGS_LMK04828];
+#endif // REGMAP_LMK04828_DEFINE_TABLES
 
+#endif // REGMAP_LMK04828_PLL_H

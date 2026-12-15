@@ -1,3 +1,6 @@
+#ifndef REGMAP_DAC39J84_H
+#define REGMAP_DAC39J84_H
+
 //--------------------------------------------------------------------------------------------------------------------------------------------
 // Defaults match regmap_lmk04828_pll.h: DACCLK = 200 MHz (DAC PLL bypassed; LMK Distribution Mode
 // passing an external 200 MHz Fin straight through), SerDes ref from DACCLK, SYSREF = 6.25 MHz
@@ -290,6 +293,7 @@
 #define DEF_CONFIG_127  0x0000  //   memin_efc memin_efc_error(4:0) reserved(9:5) vendorid(1:0) versionid(2:0) _autoload
 
 // Define an integer array of all default values
+#ifdef REGMAP_DAC39J84_DEFINE_TABLES   // defined in exactly one .c file; everyone else sees extern
 int arr_reg_dac_defaults[128] = {
     DEF_CONFIG_0,   DEF_CONFIG_1,   DEF_CONFIG_2,   DEF_CONFIG_3,  
     DEF_CONFIG_4,   DEF_CONFIG_5,   DEF_CONFIG_6,   DEF_CONFIG_7,  
@@ -324,3 +328,8 @@ int arr_reg_dac_defaults[128] = {
     DEF_CONFIG_120, DEF_CONFIG_121, DEF_CONFIG_122, DEF_CONFIG_123, 
     DEF_CONFIG_124, DEF_CONFIG_125, DEF_CONFIG_126, DEF_CONFIG_127  
 };
+#else
+extern int arr_reg_dac_defaults [128];
+#endif // REGMAP_DAC39J84_DEFINE_TABLES
+
+#endif // REGMAP_DAC39J84_H
