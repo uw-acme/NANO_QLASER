@@ -1,0 +1,54 @@
+20:30:05 **** Incremental Build of project qlaser_zcu102 ****
+buildplatform.bat 54241 qlaser_zcu102 no_domain_build 
+XSDB Server Channel: tcfchan#1
+20:30:12 **** Incremental Build of configuration Debug for project app_qlaser1 ****
+make all 
+'Building file: ../src/app_qlaser1.c'
+'Invoking: ARM v8 gcc compiler'
+aarch64-none-elf-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/app_qlaser1.o" -IC:/Work/UW-Quantum/github/NANO_QLASER/tools/Vitis/qlaser_zcu102/qlaser_zcu102/export/qlaser_zcu102/sw/qlaser_zcu102/standalone_domain/bspinclude/include -MMD -MP -MF"src/app_qlaser1.d" -MT"src/app_qlaser1.o" -o "src/app_qlaser1.o" "../src/app_qlaser1.c"
+'Finished building: ../src/app_qlaser1.c'
+' '
+'Building file: ../src/dac39j84.c'
+'Invoking: ARM v8 gcc compiler'
+aarch64-none-elf-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/dac39j84.o" -IC:/Work/UW-Quantum/github/NANO_QLASER/tools/Vitis/qlaser_zcu102/qlaser_zcu102/export/qlaser_zcu102/sw/qlaser_zcu102/standalone_domain/bspinclude/include -MMD -MP -MF"src/dac39j84.d" -MT"src/dac39j84.o" -o "src/dac39j84.o" "../src/dac39j84.c"
+'Finished building: ../src/dac39j84.c'
+' '
+'Building file: ../src/fmc216_board.c'
+'Invoking: ARM v8 gcc compiler'
+aarch64-none-elf-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/fmc216_board.o" -IC:/Work/UW-Quantum/github/NANO_QLASER/tools/Vitis/qlaser_zcu102/qlaser_zcu102/export/qlaser_zcu102/sw/qlaser_zcu102/standalone_domain/bspinclude/include -MMD -MP -MF"src/fmc216_board.d" -MT"src/fmc216_board.o" -o "src/fmc216_board.o" "../src/fmc216_board.c"
+'Finished building: ../src/fmc216_board.c'
+' '
+'Building file: ../src/lmk04828.c'
+'Invoking: ARM v8 gcc compiler'
+aarch64-none-elf-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/lmk04828.o" -IC:/Work/UW-Quantum/github/NANO_QLASER/tools/Vitis/qlaser_zcu102/qlaser_zcu102/export/qlaser_zcu102/sw/qlaser_zcu102/standalone_domain/bspinclude/include -MMD -MP -MF"src/lmk04828.d" -MT"src/lmk04828.o" -o "src/lmk04828.o" "../src/lmk04828.c"
+../src/lmk04828.c:822:12: warning: 'lmk_force_pll2_fcal_wait' defined but not used [-Wunused-function]
+  822 | static int lmk_force_pll2_fcal_wait(int max_ms)
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~
+'Finished building: ../src/lmk04828.c'
+' '
+'Building file: ../src/qlaser_iic.c'
+'Invoking: ARM v8 gcc compiler'
+aarch64-none-elf-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/qlaser_iic.o" -IC:/Work/UW-Quantum/github/NANO_QLASER/tools/Vitis/qlaser_zcu102/qlaser_zcu102/export/qlaser_zcu102/sw/qlaser_zcu102/standalone_domain/bspinclude/include -MMD -MP -MF"src/qlaser_iic.d" -MT"src/qlaser_iic.o" -o "src/qlaser_iic.o" "../src/qlaser_iic.c"
+'Finished building: ../src/qlaser_iic.c'
+' '
+'Building file: ../src/qlaser_jesd.c'
+'Invoking: ARM v8 gcc compiler'
+aarch64-none-elf-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/qlaser_jesd.o" -IC:/Work/UW-Quantum/github/NANO_QLASER/tools/Vitis/qlaser_zcu102/qlaser_zcu102/export/qlaser_zcu102/sw/qlaser_zcu102/standalone_domain/bspinclude/include -MMD -MP -MF"src/qlaser_jesd.d" -MT"src/qlaser_jesd.o" -o "src/qlaser_jesd.o" "../src/qlaser_jesd.c"
+'Finished building: ../src/qlaser_jesd.c'
+' '
+'Building file: ../src/qlaser_logic.c'
+'Invoking: ARM v8 gcc compiler'
+aarch64-none-elf-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/qlaser_logic.o" -IC:/Work/UW-Quantum/github/NANO_QLASER/tools/Vitis/qlaser_zcu102/qlaser_zcu102/export/qlaser_zcu102/sw/qlaser_zcu102/standalone_domain/bspinclude/include -MMD -MP -MF"src/qlaser_logic.d" -MT"src/qlaser_logic.o" -o "src/qlaser_logic.o" "../src/qlaser_logic.c"
+'Finished building: ../src/qlaser_logic.c'
+' '
+'Building target: app_qlaser1.elf'
+'Invoking: ARM v8 gcc linker'
+aarch64-none-elf-gcc -Wl,-T -Wl,../src/lscript.ld -LC:/Work/UW-Quantum/github/NANO_QLASER/tools/Vitis/qlaser_zcu102/qlaser_zcu102/export/qlaser_zcu102/sw/qlaser_zcu102/standalone_domain/bsplib/lib -o "app_qlaser1.elf"  ./src/app_qlaser1.o ./src/dac39j84.o ./src/fmc216_board.o ./src/lmk04828.o ./src/platform.o ./src/qlaser_iic.o ./src/qlaser_jesd.o ./src/qlaser_logic.o   -Wl,--start-group,-lxil,-lgcc,-lc,--end-group
+'Finished building target: app_qlaser1.elf'
+' '
+'Invoking: ARM v8 Print Size'
+aarch64-none-elf-size app_qlaser1.elf  |tee "app_qlaser1.elf.size"
+   text	   data	    bss	    dec	    hex	filename
+ 181931	   6152	  21053	 209136	  330f0	app_qlaser1.elf
+'Finished building: app_qlaser1.elf.size'
+' '

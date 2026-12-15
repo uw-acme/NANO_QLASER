@@ -1,0 +1,8 @@
+//arch = zynqmp; split = false; format = BIN
+the_ROM_image:
+{
+	[bootloader, destination_cpu = a53-0]C:\Work\UW-Quantum\github\NANO_QLASER\tools\Vitis\qlaser_zcu102\qlaser_zcu102\export\qlaser_zcu102\sw\qlaser_zcu102\boot\fsbl.elf
+	[pmufw_image]C:\Work\UW-Quantum\github\NANO_QLASER\tools\Vitis\qlaser_zcu102\qlaser_zcu102\export\qlaser_zcu102\sw\qlaser_zcu102\boot\pmufw.elf
+	[destination_device = pl]C:\Work\UW-Quantum\github\NANO_QLASER\tools\Vitis\qlaser_zcu102\qlaser_zcu102\export\qlaser_zcu102\hw\qlaser_top.bit
+	[destination_cpu = a53-0, exception_level = el-3]C:\Work\UW-Quantum\github\NANO_QLASER\tools\Vitis\qlaser_zcu102\app_qlaser1\Debug\app_qlaser1.elf
+}

@@ -1,0 +1,30 @@
+timestamp=[2026-11-29 16:44:25], mode=WORKBENCH_START, duration=0:00:03.592, duration_ms=3592, data={}
+timestamp=[2026-11-29 16:44:25], mode=WORKBENCH_UI_INIT, duration=0:00:00.335, duration_ms=335, data={editors_count=0, platform_editors_count=0, projects_count=0, platform_projects_count=0, active_platform_editor=false, projects=}
+timestamp=[2026-11-29 16:44:48], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.237, duration_ms=237, data={}
+timestamp=[2026-11-29 16:45:29], mode=PLATFORM_CREATION, duration=0:00:17.349, duration_ms=17349, data={platform_source=dsa, os=standalone, processor=psu_cortexa53, platform=null}
+timestamp=[2026-11-29 16:46:55], mode=APP_CREATION, duration=0:00:01.970, duration_ms=1970, data={name=app_qlaser1, project_type=sdk, os=standalone, processor=cortex-a53, runtime=C/C++, platform=qlaser_zcu102, application_type=application}
+timestamp=[2026-11-29 16:55:59], mode=PLATFORM_GENERATION, duration=0:00:54.629, duration_ms=54629, data={name=qlaser_zcu102}
+timestamp=[2026-11-29 16:56:00], mode=BUILD, duration=0:00:01.512, duration_ms=1512, data={name=app_qlaser1, configuration=Debug, clean_build=false}
+timestamp=[2026-11-29 18:41:01], mode=BUILD, duration=0:00:02.489, duration_ms=2489, data={name=app_qlaser1, configuration=Debug, clean_build=false}
+timestamp=[2026-12-07 10:49:42], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.433, duration_ms=433, data={}
+timestamp=[2026-12-07 10:49:44], mode=WORKBENCH_START, duration=0:00:09.658, duration_ms=9658, data={}
+timestamp=[2026-12-07 10:49:44], mode=WORKBENCH_UI_INIT, duration=0:00:00.687, duration_ms=687, data={editors_count=3, platform_editors_count=1, projects_count=4, platform_projects_count=1, active_platform_editor=false, projects=RemoteSystemsTempFiles,app_qlaser1,app_qlaser1_system,qlaser_zcu102}
+timestamp=[2026-12-07 13:32:08], mode=PLATFORM_GENERATION, duration=0:00:03.643, duration_ms=3643, data={name=qlaser_zcu102}
+timestamp=[2026-12-07 13:32:13], mode=BUILD, duration=0:00:05.082, duration_ms=5082, data={name=app_qlaser1, configuration=Debug, clean_build=false}
+timestamp=[2026-12-07 13:53:56], mode=BUILD, duration=0:00:00.354, duration_ms=354, data={name=app_qlaser1, configuration=Debug, clean_build=true}
+timestamp=[2026-12-07 13:53:59], mode=BUILD, duration=0:00:02.930, duration_ms=2930, data={name=app_qlaser1, configuration=Debug, clean_build=false}
+timestamp=[2026-12-07 13:54:08], mode=BUILD, duration=0:00:08.959, duration_ms=8959, data={name=app_qlaser1_system, configuration=Debug, clean_build=false}
+timestamp=[2026-12-09 11:47:25], mode=WORKBENCH_START, duration=0:00:08.731, duration_ms=8731, data={}
+timestamp=[2026-12-09 11:47:26], mode=WORKBENCH_UI_INIT, duration=0:00:01.004, duration_ms=1004, data={editors_count=11, platform_editors_count=1, projects_count=4, platform_projects_count=1, active_platform_editor=false, projects=RemoteSystemsTempFiles,app_qlaser1,app_qlaser1_system,qlaser_zcu102}
+timestamp=[2026-12-09 11:47:38], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.480, duration_ms=480, data={}
+timestamp=[2026-12-09 15:25:36], mode=PLATFORM_GENERATION, duration=0:00:22.950, duration_ms=22950, data={name=qlaser_zcu102}
+timestamp=[2026-12-09 15:26:09], mode=BUILD, duration=0:00:03.350, duration_ms=3350, data={name=app_qlaser1, configuration=Debug, clean_build=false}
+timestamp=[2026-12-09 15:26:17], mode=BUILD, duration=0:00:06.745, duration_ms=6745, data={name=app_qlaser1_system, configuration=Debug, clean_build=false}
+timestamp=[2026-12-10 16:06:54], mode=BUILD, duration=0:00:02.976, duration_ms=2976, data={name=app_qlaser1, configuration=Debug, clean_build=false}
+timestamp=[2026-12-10 16:16:13], mode=BUILD, duration=0:00:00.837, duration_ms=837, data={name=app_qlaser1, configuration=Debug, clean_build=false}
+timestamp=[2026-12-10 16:30:50], mode=BUILD, duration=0:00:01.142, duration_ms=1142, data={name=app_qlaser1, configuration=Debug, clean_build=false}
+timestamp=[2026-12-14 16:09:16], mode=WORKBENCH_START, duration=0:00:09.687, duration_ms=9687, data={}
+timestamp=[2026-12-14 16:09:17], mode=WORKBENCH_UI_INIT, duration=0:00:00.867, duration_ms=867, data={editors_count=19, platform_editors_count=2, projects_count=4, platform_projects_count=1, active_platform_editor=false, projects=RemoteSystemsTempFiles,app_qlaser1,app_qlaser1_system,qlaser_zcu102}
+timestamp=[2026-12-14 16:09:30], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.497, duration_ms=497, data={}
+timestamp=[2026-12-14 20:30:07], mode=PLATFORM_GENERATION, duration=0:00:02.633, duration_ms=2633, data={name=qlaser_zcu102}
+timestamp=[2026-12-14 20:30:16], mode=BUILD, duration=0:00:04.214, duration_ms=4214, data={name=app_qlaser1, configuration=Debug, clean_build=false}

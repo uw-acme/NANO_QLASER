@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="ASCII"?>
+<sdkproject:SdkProject xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:sdkproject="http://www.xilinx.com/sdkproject" name="app_qlaser1" location="C:/Work/UW-Quantum/github/NANO_QLASER/tools/Vitis/qlaser_zcu102/app_qlaser1" platform="C:/Work/UW-Quantum/github/NANO_QLASER/tools/Vitis/qlaser_zcu102/qlaser_zcu102/export/qlaser_zcu102/qlaser_zcu102.xpfm" platformUID="xilinx:zcu102::0.0(custom)" systemProject="app_qlaser1_system" sysConfig="qlaser_zcu102" runtime="C/C++" cpu="standalone_domain" cpuInstance="psu_cortexa53_0" os="standalone" mssSignature="908341c099edd3692a94941bfbf329fc">
+  <configuration name="Debug" id="xilinx.gnu.arm.a53.exe.debug.1690166182">
+    <configBuildOptions xsi:type="sdkproject:SdkOptions"/>
+    <lastBuildOptions xsi:type="sdkproject:SdkOptions"/>
+  </configuration>
+  <configuration name="Release" id="xilinx.gnu.arm.a53.exe.release.1932727511" dirty="true">
+    <configBuildOptions xsi:type="sdkproject:SdkOptions"/>
+  </configuration>
+  <template appTemplateName="empty_application"/>
+</sdkproject:SdkProject>
